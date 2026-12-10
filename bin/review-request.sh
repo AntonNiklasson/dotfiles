@@ -2,9 +2,9 @@
 
 # @raycast.schemaVersion 1
 # @raycast.title Review Request
-# @raycast.mode compact
+# @raycast.mode silent
 # @raycast.packageName GitHub
-# @raycast.description Copy a formatted PR review request to the clipboard
+# @raycast.description Copy a formatted PR review request and paste it into the front app
 # @raycast.argument1 { "type": "text", "placeholder": "PR URL", "optional": true }
 
 set -euo pipefail
@@ -37,4 +37,8 @@ message=$(printf '%s' "$data" | jq -r --arg url "$pr_url" '
   "[\(.title)](\($url))\n+\(.additions)/−\(.deletions) · \($count) \(if $count == 1 then "commit" else "commits" end) · \(.changedFiles) \(if .changedFiles == 1 then "file" else "files" end) changed"
 ')
 printf '%s' "$message" | pbcopy
-printf '✓ copied\n%s\n' "$message"
+
+# Silent mode closes Raycast at start. Wait for focus to return, then paste.
+sleep 0.2
+osascript -e 'tell application "System Events" to keystroke "v" using command down'
+print '✓ pasted'
