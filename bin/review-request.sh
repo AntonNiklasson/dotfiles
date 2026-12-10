@@ -2,7 +2,7 @@
 
 # @raycast.schemaVersion 1
 # @raycast.title Review Request
-# @raycast.mode silent
+# @raycast.mode compact
 # @raycast.packageName GitHub
 # @raycast.description Copy a formatted PR review request and paste it into the front app
 # @raycast.argument1 { "type": "text", "placeholder": "PR URL", "optional": true }
@@ -38,7 +38,8 @@ message=$(printf '%s' "$data" | jq -r --arg url "$pr_url" '
 ')
 printf '%s' "$message" | pbcopy
 
-# Silent mode closes Raycast at start. Wait for focus to return, then paste.
+# Compact mode keeps Raycast open with a spinner. Hide it now, then paste into the app below.
+osascript -e 'tell application "System Events" to set visible of process "Raycast" to false'
 sleep 0.2
 osascript -e 'tell application "System Events" to keystroke "v" using command down'
 print '✓ pasted'
