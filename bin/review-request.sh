@@ -38,9 +38,9 @@ message=$(printf '%s' "$data" | jq -r --arg url "$pr_url" '
 ')
 printf '%s' "$message" | pbcopy
 
-# Compact mode keeps Raycast open with a spinner. Hide it now, then paste into the app below.
-osascript -e 'tell application "System Events" to set visible of process "Raycast" to false'
-sleep 0.2
+# Compact mode keeps Raycast open with a spinner. Close it with Escape, then paste into the app below.
+osascript -e 'tell application "System Events" to key code 53' 2>/dev/null || true
+sleep 0.3
 if osascript -e 'tell application "System Events" to keystroke "v" using command down' 2>/dev/null; then
   print '✓ pasted'
 else
