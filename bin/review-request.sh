@@ -41,5 +41,8 @@ printf '%s' "$message" | pbcopy
 # Compact mode keeps Raycast open with a spinner. Hide it now, then paste into the app below.
 osascript -e 'tell application "System Events" to set visible of process "Raycast" to false'
 sleep 0.2
-osascript -e 'tell application "System Events" to keystroke "v" using command down'
-print '✓ pasted'
+if osascript -e 'tell application "System Events" to keystroke "v" using command down' 2>/dev/null; then
+  print '✓ pasted'
+else
+  print '✓ copied. Paste blocked: give Raycast Accessibility permission.'
+fi
